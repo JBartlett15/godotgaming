@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bvslu6x7r8wm6"]
+
+[ext_resource type="Texture2D" uid="uid://lcto654w0koa" path="res://Assets/red.png" id="1_5socs"]
+[ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/Player.cs" id="1_plk5m"]
+[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="3_ur8tg"]
+[ext_resource type="PackedScene" uid="uid://dm267ybxigt4w" path="res://Scenes/Pipes.tscn" id="4_w0snj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ks7c6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0snj"]
+size = Vector2(98, 20)
+
+[node name="Node2D" type="Node2D" unique_id=1370007328]
+
+[node name="Player (Rigidbody2D)" type="RigidBody2D" parent="." unique_id=2007493632]
+script = ExtResource("1_plk5m")
+jumpForce = 500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player (Rigidbody2D)" unique_id=951015363]
+shape = SubResource("RectangleShape2D_ks7c6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player (Rigidbody2D)" unique_id=1649912865]
+texture_filter = 1
+position = Vector2(-2.3841858e-07, -2.3841858e-07)
+scale = Vector2(0.108695656, 0.108695656)
+texture = ExtResource("1_5socs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=649510907]
+offset = Vector2(160, 75)
+zoom = Vector2(2, 2)
+
+[node name="Killzone (area2D)" parent="." unique_id=1072183440 instance=ExtResource("3_ur8tg")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone (area2D)" unique_id=1821493418]
+position = Vector2(-4, 249)
+shape = SubResource("RectangleShape2D_w0snj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Killzone (area2D)" unique_id=1664862688]
+position = Vector2(-4, -98)
+shape = SubResource("RectangleShape2D_w0snj")
+
+[node name="TopPipe" parent="." unique_id=1903890299 instance=ExtResource("4_w0snj")]
+position = Vector2(403, 74)

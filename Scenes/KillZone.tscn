@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhq0pa6na6p7k"]
+
+[ext_resource type="Script" uid="uid://dvuxvjg4h2mr8" path="res://Scripts/KillZone.cs" id="1_1yg0r"]
+
+[node name="Area2D" type="Area2D" unique_id=1072183440]
+script = ExtResource("1_1yg0r")
