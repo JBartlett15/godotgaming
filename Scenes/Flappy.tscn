@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/Player.cs" id="1_plk5m"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="3_ur8tg"]
 [ext_resource type="PackedScene" uid="uid://dm267ybxigt4w" path="res://Scenes/Pipes.tscn" id="4_w0snj"]
+[ext_resource type="Script" uid="uid://dbghya3o32o7q" path="res://Scripts/PipeSpawner.cs" id="5_8rg6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ks7c6"]
 
@@ -39,5 +40,13 @@ shape = SubResource("RectangleShape2D_w0snj")
 position = Vector2(-4, -98)
 shape = SubResource("RectangleShape2D_w0snj")
 
-[node name="TopPipe" parent="." unique_id=1903890299 instance=ExtResource("4_w0snj")]
-position = Vector2(403, 74)
+[node name="PipeSpawner" type="Node2D" parent="." unique_id=167924645 node_paths=PackedStringArray("timer")]
+position = Vector2(467, 74)
+script = ExtResource("5_8rg6s")
+pipesScene = ExtResource("4_w0snj")
+height = 30.0
+timer = NodePath("SpawnerTimer")
+
+[node name="SpawnerTimer" type="Timer" parent="PipeSpawner" unique_id=944962586]
+wait_time = 2.5
+autostart = true
