@@ -3,11 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://d1hwaf3r8h8sq" path="res://Assets/dewey.png" id="1_nx73r"]
 [ext_resource type="Script" uid="uid://b3tqanabyy6w3" path="res://Scripts/Pipes.cs" id="1_y0sjt"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="2_iloy2"]
+[ext_resource type="Script" uid="uid://bbnqjodi6grrn" path="res://Scripts/ScoreArea.cs" id="4_8tuol"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0sjt"]
 size = Vector2(760.0001, 1160.0002)
 
-[node name="Node2D" type="Node2D" unique_id=1572544476]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdaht"]
+size = Vector2(620.0001, 779.99994)
+
+[node name="Pipes" type="Node2D" unique_id=1572544476]
 script = ExtResource("1_y0sjt")
 
 [node name="TopPipe" type="Sprite2D" parent="." unique_id=1903890299]
@@ -32,3 +36,11 @@ shape = SubResource("RectangleShape2D_y0sjt")
 position = Vector2(6.55651e-05, 0)
 scale = Vector2(0.9999995, 0.9999995)
 shape = SubResource("RectangleShape2D_y0sjt")
+
+[node name="ScoreArea" type="Area2D" parent="TopPipe" unique_id=666324272]
+script = ExtResource("4_8tuol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe/ScoreArea" unique_id=586276984]
+position = Vector2(2.6702874e-05, 999.99963)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_qdaht")

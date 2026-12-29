@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvslu6x7r8wm6"]
 
 [ext_resource type="Texture2D" uid="uid://lcto654w0koa" path="res://Assets/red.png" id="1_5socs"]
-[ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/Player.cs" id="1_plk5m"]
+[ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/FlappyPlayer.cs" id="1_plk5m"]
 [ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="3_ur8tg"]
 [ext_resource type="PackedScene" uid="uid://dm267ybxigt4w" path="res://Scenes/Pipes.tscn" id="4_w0snj"]
 [ext_resource type="Script" uid="uid://dbghya3o32o7q" path="res://Scripts/PipeSpawner.cs" id="5_8rg6s"]
@@ -11,11 +11,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w0snj"]
 size = Vector2(98, 20)
 
-[node name="Node2D" type="Node2D" unique_id=1370007328]
+[node name="Flappy" type="Node2D" unique_id=1370007328]
 
-[node name="Player (Rigidbody2D)" type="RigidBody2D" parent="." unique_id=2007493632]
+[node name="Player (Rigidbody2D)" type="RigidBody2D" parent="." unique_id=2007493632 node_paths=PackedStringArray("scoreLabel")]
 script = ExtResource("1_plk5m")
 jumpForce = 500.0
+scoreLabel = NodePath("../CanvasLayer/ScoreLabel")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player (Rigidbody2D)" unique_id=951015363]
 shape = SubResource("RectangleShape2D_ks7c6")
@@ -50,3 +51,13 @@ timer = NodePath("SpawnerTimer")
 [node name="SpawnerTimer" type="Timer" parent="PipeSpawner" unique_id=944962586]
 wait_time = 2.5
 autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=665522671]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1978318648]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 313.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 64
+text = "SCORE: 0"

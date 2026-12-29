@@ -14,7 +14,7 @@ public partial class KillZone : Area2D
 	
 	private void HandlePlayerOverlap(Node2D body)
 	{
-		if(body is Player player) //Unreal's cast to player bp
+		if(body is FlappyPlayer player) //Unreal's cast to player bp
 		{
 			GetTree().ReloadCurrentScene();
 		}

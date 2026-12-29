@@ -1,15 +1,21 @@
 using Godot;
 using System;
 
-public partial class Player : RigidBody2D
+public partial class FlappyPlayer : RigidBody2D
 {
 	[Export]
 	float jumpForce = 100;
+
+	[Export] Label scoreLabel;
+
+	int score;
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		base._Ready(); // calls the Ready that Rigidbody2D already has, rather than our override
+		score = 0;
+		scoreLabel.Text = "SCORE: " + score;
 	}
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,5 +29,12 @@ public partial class Player : RigidBody2D
 			
 			ApplyImpulse(force);
 		}
+	}
+
+	public void Scored()
+	{		
+		score++;
+		GD.Print("Player: scored " + score);
+		scoreLabel.Text = "SCORE: " + score;
 	}
 }

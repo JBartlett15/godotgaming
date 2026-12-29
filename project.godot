@@ -11,12 +11,18 @@ config_version=5
 [application]
 
 config/name="New Game Project"
-run/main_scene="res://Scenes/Flappy.tscn"
+run/main_scene="uid://bbvbfgsytow76"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SceneManager="*uid://cmnqexjjdnnd2"
+
 [display]
 
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
