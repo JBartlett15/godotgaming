@@ -29,6 +29,10 @@ public partial class FlappyPlayer : RigidBody2D
 			
 			ApplyImpulse(force);
 		}
+		else if (Input.IsActionJustPressed("Esc"))
+		{
+			SceneManager.instance.ChangeScene(sceneNames.Menu);
+		}
 	}
 
 	public void Scored()

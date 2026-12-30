@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dm267ybxigt4w"]
 
 [ext_resource type="Texture2D" uid="uid://d1hwaf3r8h8sq" path="res://Assets/dewey.png" id="1_nx73r"]
-[ext_resource type="Script" uid="uid://b3tqanabyy6w3" path="res://Scripts/Pipes.cs" id="1_y0sjt"]
-[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="2_iloy2"]
-[ext_resource type="Script" uid="uid://bbnqjodi6grrn" path="res://Scripts/ScoreArea.cs" id="4_8tuol"]
+[ext_resource type="Script" uid="uid://b3tqanabyy6w3" path="res://Scripts/Flappy/Pipes.cs" id="1_y0sjt"]
+[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/Flappy/KillZone.tscn" id="2_iloy2"]
+[ext_resource type="Script" uid="uid://bbnqjodi6grrn" path="res://Scripts/Flappy/ScoreArea.cs" id="4_8tuol"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0sjt"]
 size = Vector2(760.0001, 1160.0002)

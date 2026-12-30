@@ -18,4 +18,9 @@ public partial class Menu : Node2D
 		SceneManager.instance.ChangeScene(sceneNames.Flappy);
 	}
 
+	public void _on_snake_button_button_up()
+	{
+		SceneManager.instance.ChangeScene(sceneNames.Snake);
+	}
+
 }

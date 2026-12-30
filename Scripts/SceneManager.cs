@@ -5,7 +5,8 @@ using System.Collections.Generic;
 public enum sceneNames
 {
 	Menu = 10,
-	Flappy = 20
+	Flappy = 20,
+	Snake = 30
 }
 
 public partial class SceneManager : Node
@@ -16,7 +17,8 @@ public partial class SceneManager : Node
 	public Dictionary<sceneNames, SceneData> sceneDictionary = new Dictionary<sceneNames, SceneData>()
 	{
 		{sceneNames.Menu, new SceneData("res://Scenes/Menu.tscn", "Main Menu")},
-		{sceneNames.Flappy, new SceneData("res://Scenes/Flappy.tscn", "Flappy Bird")},
+		{sceneNames.Flappy, new SceneData("res://Scenes/Flappy/Flappy.tscn", "Flappy Bird")},
+		{sceneNames.Snake, new SceneData("res://Scenes/Snake/Snake.tscn", "Snake")},
 	};
 
     public override void _Ready()

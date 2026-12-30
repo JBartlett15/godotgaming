@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bgh2vi458574p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1by13"]
+bg_color = Color(0.90588236, 0.29803923, 0.23529412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.721875, 0.23749997, 0.18749999, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="SnakeSegment" type="Node2D" unique_id=646302721]
+scale = Vector2(0.6, 0.6)
+
+[node name="Panel" type="Panel" parent="." unique_id=459609564]
+offset_right = 50.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1by13")

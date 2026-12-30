@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bvslu6x7r8wm6"]
 
-[ext_resource type="Texture2D" uid="uid://lcto654w0koa" path="res://Assets/red.png" id="1_5socs"]
-[ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/FlappyPlayer.cs" id="1_plk5m"]
-[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/KillZone.tscn" id="3_ur8tg"]
-[ext_resource type="PackedScene" uid="uid://dm267ybxigt4w" path="res://Scenes/Pipes.tscn" id="4_w0snj"]
-[ext_resource type="Script" uid="uid://dbghya3o32o7q" path="res://Scripts/PipeSpawner.cs" id="5_8rg6s"]
+[ext_resource type="Script" uid="uid://bi7eofe55g7h8" path="res://Scripts/Flappy/FlappyPlayer.cs" id="1_bx2f1"]
+[ext_resource type="Texture2D" uid="uid://lcto654w0koa" path="res://Assets/red.png" id="2_ky271"]
+[ext_resource type="PackedScene" uid="uid://dhq0pa6na6p7k" path="res://Scenes/Flappy/KillZone.tscn" id="3_ak2yv"]
+[ext_resource type="Script" uid="uid://dbghya3o32o7q" path="res://Scripts/Flappy/PipeSpawner.cs" id="4_7bpqh"]
+[ext_resource type="PackedScene" uid="uid://dm267ybxigt4w" path="res://Scenes/Flappy/Pipes.tscn" id="5_rh2l5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ks7c6"]
 
@@ -14,7 +14,7 @@ size = Vector2(98, 20)
 [node name="Flappy" type="Node2D" unique_id=1370007328]
 
 [node name="Player (Rigidbody2D)" type="RigidBody2D" parent="." unique_id=2007493632 node_paths=PackedStringArray("scoreLabel")]
-script = ExtResource("1_plk5m")
+script = ExtResource("1_bx2f1")
 jumpForce = 500.0
 scoreLabel = NodePath("../CanvasLayer/ScoreLabel")
 
@@ -25,13 +25,13 @@ shape = SubResource("RectangleShape2D_ks7c6")
 texture_filter = 1
 position = Vector2(-2.3841858e-07, -2.3841858e-07)
 scale = Vector2(0.108695656, 0.108695656)
-texture = ExtResource("1_5socs")
+texture = ExtResource("2_ky271")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=649510907]
 offset = Vector2(160, 75)
 zoom = Vector2(2, 2)
 
-[node name="Killzone (area2D)" parent="." unique_id=1072183440 instance=ExtResource("3_ur8tg")]
+[node name="Killzone (area2D)" parent="." unique_id=1072183440 instance=ExtResource("3_ak2yv")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone (area2D)" unique_id=1821493418]
 position = Vector2(-4, 249)
@@ -43,8 +43,8 @@ shape = SubResource("RectangleShape2D_w0snj")
 
 [node name="PipeSpawner" type="Node2D" parent="." unique_id=167924645 node_paths=PackedStringArray("timer")]
 position = Vector2(467, 74)
-script = ExtResource("5_8rg6s")
-pipesScene = ExtResource("4_w0snj")
+script = ExtResource("4_7bpqh")
+pipesScene = ExtResource("5_rh2l5")
 height = 30.0
 timer = NodePath("SpawnerTimer")
 
@@ -61,3 +61,19 @@ offset_right = 313.0
 offset_bottom = 128.0
 theme_override_font_sizes/font_size = 64
 text = "SCORE: 0"
+
+[node name="ScoreLabel2" type="Label" parent="CanvasLayer" unique_id=1556237056]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = -34.0
+offset_right = -13.0
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Esc to quit"
+horizontal_alignment = 2
+vertical_alignment = 2

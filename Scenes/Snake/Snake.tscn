@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dy4sjr1kyaslr"]
+
+[ext_resource type="Script" uid="uid://bwhftd6howdyb" path="res://Scripts/Snake/SnakeManager.cs" id="1_2v7r8"]
+[ext_resource type="PackedScene" uid="uid://bgh2vi458574p" path="res://Scenes/Snake/SnakeSegment.tscn" id="2_ktygq"]
+[ext_resource type="Texture2D" uid="uid://cb3qpkr350cau" path="res://Assets/bg.png" id="2_ld86e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1by13"]
+bg_color = Color(0.90588236, 0.29803923, 0.23529412, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="Snake" type="Node2D" unique_id=1685921160 node_paths=PackedStringArray("scoreLabel")]
+script = ExtResource("1_2v7r8")
+cellSize = 30
+snakeScene = ExtResource("2_ktygq")
+scoreLabel = NodePath("CanvasLayer/Panel/ScoreLabel")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1692042702]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_ld86e")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1752380054]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1246728346]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=307240267]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.27800003
+anchor_bottom = 0.518
+offset_left = 25.0
+offset_top = -100.0
+offset_right = -95.25589
+offset_bottom = 88.336
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1by13")
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Panel" unique_id=1005398420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "SCORE
+9999999"
+horizontal_alignment = 1
+vertical_alignment = 1
