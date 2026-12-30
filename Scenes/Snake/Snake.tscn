@@ -11,11 +11,11 @@ corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 
-[node name="Snake" type="Node2D" unique_id=1685921160 node_paths=PackedStringArray("scoreLabel")]
+[node name="Snake" type="Node2D" unique_id=1685921160 node_paths=PackedStringArray("scoreLabel", "moveTimer")]
 script = ExtResource("1_2v7r8")
-cellSize = 30
 snakeScene = ExtResource("2_ktygq")
 scoreLabel = NodePath("CanvasLayer/Panel/ScoreLabel")
+moveTimer = NodePath("MoveTimer")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1692042702]
 scale = Vector2(0.6, 0.6)
@@ -50,3 +50,8 @@ text = "SCORE
 9999999"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="MoveTimer" type="Timer" parent="." unique_id=1343867053]
+wait_time = 0.1
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

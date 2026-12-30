@@ -10,18 +10,19 @@ public partial class SnakeManager : Node2D
 	bool gameStarted;
 
 	//[Export]int cells = 20;
-	[Export]int cellSize = 50;
+	int cellSize = 30;
 
 	[Export] PackedScene snakeScene;
 	[Export] Label scoreLabel;
+	[Export] Timer moveTimer;
 
 	Godot.Collections.Array snake;
 	Godot.Collections.Array snakeData;
-	//Godot.Collections.Array oldData;
+	Godot.Collections.Array oldData;
 
 	[Export]Vector2 startPos = new Vector2(0,0);
-	Vector2 up = new Vector2(0,1);
-	Vector2 down = new Vector2(0,-1);
+	Vector2 up = new Vector2(0,-1);
+	Vector2 down = new Vector2(0,1);
 	Vector2 left = new Vector2(-1,0);
 	Vector2 right = new Vector2(1,0);
 	Vector2 moveDirection;
@@ -40,6 +41,8 @@ public partial class SnakeManager : Node2D
 		{
 			SceneManager.instance.ChangeScene(sceneNames.Menu);
 		}
+
+		MoveSnake();
     }
 
 
@@ -52,6 +55,7 @@ public partial class SnakeManager : Node2D
 
 		snakeData = new(); //i need to actually create the arrays, otherwise i'll get a nullreferenceexception
 		snake = new();
+		oldData = new();
 
 		GenerateSnake();
 	}
@@ -60,7 +64,7 @@ public partial class SnakeManager : Node2D
 	{
 		snakeData.Clear();
 		snake.Clear();
-
+		oldData.Clear();
 
 		//Create tail segments vertically down
 		for (int i = 0; i < 3; i++)
@@ -82,5 +86,67 @@ public partial class SnakeManager : Node2D
 	   snake.Add(snakeSegment);
 	}
 
-	//https://www.youtube.com/watch?v=DlRP-UBR-2A 4:22
+	void MoveSnake()
+	{
+		if(canMove)
+		{
+			if(Input.IsActionJustPressed("Down") && moveDirection != up) 
+			{
+				GD.Print("Move down");
+				moveDirection = down;
+				canMove = false;
+				if(!gameStarted) StartGame();
+			}
+			else if(Input.IsActionJustPressed("Up") && moveDirection != down) 
+			{
+				GD.Print("Move up");
+				moveDirection = up;
+				canMove = false;
+				if(!gameStarted) StartGame();
+			}
+			else if(Input.IsActionJustPressed("Left") && moveDirection != right) 
+			{
+				GD.Print("Move left");
+				moveDirection = left;
+				canMove = false;
+				if(!gameStarted) StartGame();
+			}
+			else if(Input.IsActionJustPressed("Right") && moveDirection != left) 
+			{
+				GD.Print("Move right");
+				moveDirection = right;
+				canMove = false;
+				if(!gameStarted) StartGame();
+			}
+		}
+	}
+
+	void StartGame()
+	{
+		GD.Print("Start Game");
+		gameStarted = true;
+		moveTimer.Start();
+	}
+
+	void _on_move_timer_timeout()
+	{
+		canMove = true;
+		oldData = snakeData;
+
+		Vector2 newHeadPosition = (Vector2)snakeData[0] + moveDirection;
+
+		snakeData[0] = newHeadPosition;
+
+		for (int i = 0; i < snakeData.Count; i++)
+		{
+			
+			if(i > 0) snakeData[i] = oldData[i-1];
+
+			Vector2 pos = (Vector2)snakeData[i] * cellSize;
+			Node2D snakeSegment = (Node2D)snake[i];
+			snakeSegment.Position = pos;
+		}
+	}
+
+	//https://www.youtube.com/watch?v=DlRP-UBR-2A 5:50
 }
