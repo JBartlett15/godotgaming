@@ -9,10 +9,11 @@ public partial class SnakeManager : Node2D
 	int score;
 	bool gameStarted;
 
-	//[Export]int cells = 20;
+	int cells = 20;
 	int cellSize = 30;
 
 	[Export] PackedScene snakeScene;
+	[Export] Node2D food;
 	[Export] Label scoreLabel;
 	[Export] Timer moveTimer;
 
@@ -26,7 +27,13 @@ public partial class SnakeManager : Node2D
 	Vector2 left = new Vector2(-1,0);
 	Vector2 right = new Vector2(1,0);
 	Vector2 moveDirection;
+
+	Vector2 headLocation;
 	bool canMove;
+
+	Vector2 foodPos;
+	bool regenFood = true;
+
 
     public override void _Ready()
     {
@@ -41,7 +48,7 @@ public partial class SnakeManager : Node2D
 		{
 			SceneManager.instance.ChangeScene(sceneNames.Menu);
 		}
-
+		
 		MoveSnake();
     }
 
@@ -57,6 +64,8 @@ public partial class SnakeManager : Node2D
 		snake = new();
 		oldData = new();
 
+
+		MoveFood();
 		GenerateSnake();
 	}
 
@@ -76,14 +85,14 @@ public partial class SnakeManager : Node2D
 
 	void AddSegment(Vector2 pos)
 	{
-	   snakeData.Add(pos);
+		snakeData.Add(pos);
 
-	   Node2D snakeSegment = snakeScene.Instantiate<Node2D>();
+		Node2D snakeSegment = snakeScene.Instantiate<Node2D>();
 
-	   GetTree().CurrentScene.CallDeferred("add_child", snakeSegment);
+		GetTree().CurrentScene.CallDeferred("add_child", snakeSegment);
 
 		snakeSegment.Position = pos * cellSize;
-	   snake.Add(snakeSegment);
+		snake.Add(snakeSegment);
 	}
 
 	void MoveSnake()
@@ -130,22 +139,89 @@ public partial class SnakeManager : Node2D
 
 	void _on_move_timer_timeout()
 	{
+		//GD.Print("Move");
 		canMove = true;
-		oldData = snakeData;
+		
+		oldData = [] + snakeData;
 
-		Vector2 newHeadPosition = (Vector2)snakeData[0] + moveDirection;
+		
+		//GD.Print("1 " + snakeData, oldData);
+		snakeData[0] = (Vector2)snakeData[0] + moveDirection;
+		//GD.Print("2 " + snakeData, oldData);
 
-		snakeData[0] = newHeadPosition;
-
+		
 		for (int i = 0; i < snakeData.Count; i++)
 		{
 			
 			if(i > 0) snakeData[i] = oldData[i-1];
-
-			Vector2 pos = (Vector2)snakeData[i] * cellSize;
 			Node2D snakeSegment = (Node2D)snake[i];
-			snakeSegment.Position = pos;
+			snakeSegment.Position = (Vector2)snakeData[i] * cellSize;
+
+			//GD.Print(i + ": " + snakeSegment.Position);
+			//GD.Print(i + ": " + (Vector2)snakeData[i]);
 		}
+		//GD.Print(snakeData);
+		headLocation = (Vector2)snakeData[0];
+
+		CheckOutOfBounds();
+		CheckSelfEaten();
+		CheckFoodEaten();
+
+	}
+
+	void MoveFood()
+	{
+		while(regenFood)
+		{
+			regenFood = false;
+			foodPos = new Vector2(GD.RandRange(-cells/2, (cells/2)-1), GD.RandRange(-cells/2, (cells/2)-1));
+			for (int i = 0; i < snakeData.Count; i++)
+			{
+				if(foodPos == (Vector2)snakeData[i])
+				{
+					regenFood = true;
+				}
+			}
+		}
+		food.Position = foodPos * cellSize;
+		regenFood = true;
+	}
+
+	void CheckOutOfBounds()
+	{
+		if(headLocation.X < -cells / 2 || headLocation.X >= cells / 2 || headLocation.Y < -cells / 2 || headLocation.Y >= cells / 2)
+		{
+			GameOver();
+		}
+	}
+
+	void CheckSelfEaten()
+	{
+		for (int i = 1; i < snakeData.Count; i++)
+		{
+			if(headLocation == (Vector2)snakeData[i])
+			{
+				GameOver();
+			}
+		}
+	}
+
+	void CheckFoodEaten()
+	{
+		if(headLocation == foodPos)
+		{
+			MoveFood();
+			score++;
+			scoreLabel.Text = "Score\n" + score;
+
+			AddSegment((Vector2)oldData[oldData.Count - 1]);			
+		}
+	}
+
+	void GameOver()
+	{
+		GD.Print("Game over");
+		GetTree().ReloadCurrentScene();
 	}
 
 	//https://www.youtube.com/watch?v=DlRP-UBR-2A 5:50

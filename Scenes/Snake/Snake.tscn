@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwhftd6howdyb" path="res://Scripts/Snake/SnakeManager.cs" id="1_2v7r8"]
 [ext_resource type="PackedScene" uid="uid://bgh2vi458574p" path="res://Scenes/Snake/SnakeSegment.tscn" id="2_ktygq"]
 [ext_resource type="Texture2D" uid="uid://cb3qpkr350cau" path="res://Assets/bg.png" id="2_ld86e"]
+[ext_resource type="Texture2D" uid="uid://1c2n6tlddx0x" path="res://Assets/apple.png" id="4_ktygq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1by13"]
 bg_color = Color(0.90588236, 0.29803923, 0.23529412, 1)
@@ -11,13 +12,15 @@ corner_radius_top_right = 40
 corner_radius_bottom_right = 40
 corner_radius_bottom_left = 40
 
-[node name="Snake" type="Node2D" unique_id=1685921160 node_paths=PackedStringArray("scoreLabel", "moveTimer")]
+[node name="Snake" type="Node2D" unique_id=1685921160 node_paths=PackedStringArray("food", "scoreLabel", "moveTimer")]
 script = ExtResource("1_2v7r8")
 snakeScene = ExtResource("2_ktygq")
+food = NodePath("Sprite2D")
 scoreLabel = NodePath("CanvasLayer/Panel/ScoreLabel")
 moveTimer = NodePath("MoveTimer")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1692042702]
+texture_filter = 1
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_ld86e")
 
@@ -53,5 +56,11 @@ vertical_alignment = 1
 
 [node name="MoveTimer" type="Timer" parent="." unique_id=1343867053]
 wait_time = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1512656796]
+texture_filter = 1
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("4_ktygq")
+offset = Vector2(25, 25)
 
 [connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
